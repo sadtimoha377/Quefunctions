@@ -1,0 +1,51 @@
+﻿CREATE TABLE Faculties
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Departments
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL UNIQUE,
+    Financing MONEY NOT NULL CHECK (Financing >= 0),
+    FacultyId INT NOT NULL
+);
+
+CREATE TABLE Groups
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(10) NOT NULL UNIQUE,
+    Year INT NOT NULL CHECK (Year BETWEEN 1 AND 5),
+    DepartmentId INT NOT NULL
+);
+
+CREATE TABLE Teachers
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(MAX) NOT NULL,
+    Surname NVARCHAR(MAX) NOT NULL,
+    Salary MONEY NOT NULL CHECK (Salary > 0)
+);
+
+CREATE TABLE Subjects
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Lectures
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    DayOfWeek INT NOT NULL CHECK (DayOfWeek BETWEEN 1 AND 7),
+    LectureRoom NVARCHAR(MAX) NOT NULL,
+    SubjectId INT NOT NULL,
+    TeacherId INT NOT NULL
+);
+
+CREATE TABLE GroupsLectures
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    GroupId INT NOT NULL,
+    LectureId INT NOT NULL
+);
